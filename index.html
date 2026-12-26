@@ -4,259 +4,821 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>OREST STEBLYNA | FREND</title>
+<meta name="description" content="Особистий сайт Ореста Стеблини — FREND.">
 
-<title>Orest Steblyna | Official Website</title>
-<meta name="description" content="Особистий сайт Ореста Стеблини. Мої захоплення, друзі, ігри та життя.">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800;900&family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
 
 <style>
+:root {
+  --bg:#080a0c;
+  --panel:#111518;
+  --red:#ff3434;
+  --white:#f3f3f0;
+  --muted:#92999e;
+  --line:rgba(255,255,255,.11);
+}
+
 * {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
 }
 
 html {
-  scroll-behavior: smooth;
+  scroll-behavior:smooth;
+  scroll-padding-top:90px;
 }
 
 body {
-  background: #090812;
-  color: #f5efff;
-  font-family: Arial, sans-serif;
-  line-height: 1.6;
+  background:var(--bg);
+  color:var(--white);
+  font-family:Inter,sans-serif;
+  overflow-x:hidden;
+  line-height:1.6;
 }
 
+body::before {
+  content:"";
+  position:fixed;
+  inset:0;
+  pointer-events:none;
+  z-index:20;
+  opacity:.12;
+  background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.23'/%3E%3C/svg%3E");
+}
+
+a {
+  text-decoration:none;
+  color:inherit;
+}
+
+::selection {
+  background:var(--red);
+  color:white;
+}
+
+/* LOADER */
+
+.loader {
+  position:fixed;
+  inset:0;
+  z-index:1000;
+  background:#080a0c;
+  display:grid;
+  place-items:center;
+  transition:.7s;
+}
+
+.loader.hidden {
+  opacity:0;
+  visibility:hidden;
+}
+
+.loader-logo {
+  font-family:'Barlow Condensed';
+  font-size:65px;
+  font-weight:900;
+  letter-spacing:8px;
+  color:var(--red);
+  animation:pulse 1s infinite alternate;
+}
+
+.loader-line {
+  width:200px;
+  height:2px;
+  background:#292d30;
+  margin-top:15px;
+  overflow:hidden;
+}
+
+.loader-line::after {
+  content:"";
+  display:block;
+  width:40%;
+  height:100%;
+  background:var(--red);
+  animation:loading 1s infinite;
+}
+
+@keyframes loading {
+  from {transform:translateX(-100%)}
+  to {transform:translateX(350%)}
+}
+
+@keyframes pulse {
+  to {opacity:.5}
+}
+
+/* HEADER */
+
 header {
-  position: sticky;
-  top: 0;
-  z-index: 10;
-  background: rgba(13, 10, 23, 0.95);
-  border-bottom: 1px solid #38234f;
-  padding: 18px 7%;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
+  height:78px;
+  position:fixed;
+  top:0;
+  left:0;
+  width:100%;
+  z-index:100;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  padding:0 7%;
+  background:rgba(8,10,12,.88);
+  backdrop-filter:blur(18px);
+  border-bottom:1px solid var(--line);
 }
 
 .logo {
-  color: #bd7aff;
-  font-size: 22px;
-  font-weight: bold;
+  font-family:'Barlow Condensed';
+  font-size:27px;
+  font-weight:900;
+  letter-spacing:2px;
+}
+
+.logo span {
+  color:var(--red);
 }
 
 nav {
-  display: flex;
-  gap: 22px;
+  display:flex;
+  gap:27px;
 }
 
 nav a {
-  color: #ddd2ed;
-  text-decoration: none;
-  transition: 0.3s;
+  color:#a6aaad;
+  font-size:11px;
+  font-weight:800;
+  text-transform:uppercase;
+  letter-spacing:1px;
+  transition:.3s;
 }
 
-nav a:hover {
-  color: #bd7aff;
+nav a:hover,
+nav a.active {
+  color:var(--red);
 }
+
+.header-status {
+  display:flex;
+  align-items:center;
+  gap:9px;
+  color:#a5aaa9;
+  font-size:9px;
+  letter-spacing:2px;
+}
+
+.status-dot {
+  width:7px;
+  height:7px;
+  background:#66ed94;
+  border-radius:50%;
+  box-shadow:0 0 12px #66ed94;
+}
+
+/* HERO */
 
 .hero {
-  min-height: 570px;
-  padding: 65px 7%;
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  align-items: center;
-  gap: 35px;
-  background: radial-gradient(
-    circle at 80% 40%,
-    #30154e 0%,
-    #090812 65%
-  );
+  min-height:100vh;
+  padding:150px 9% 90px;
+  position:relative;
+  display:flex;
+  align-items:center;
+  overflow:hidden;
+  background:
+    radial-gradient(ellipse at 80% 45%,rgba(255,52,52,.15),transparent 38%),
+    linear-gradient(110deg,#080a0c 45%,#151719);
 }
 
-.tag {
-  color: #bd7aff;
-  letter-spacing: 4px;
-  font-size: 13px;
-  font-weight: bold;
+.hero::after {
+  content:"NEW YORK";
+  position:absolute;
+  right:-40px;
+  bottom:-65px;
+  font-family:'Barlow Condensed';
+  font-size:clamp(120px,23vw,350px);
+  font-weight:900;
+  color:rgba(255,255,255,.025);
+  white-space:nowrap;
+  pointer-events:none;
 }
 
-h1 {
-  font-size: clamp(42px, 6vw, 75px);
-  line-height: 1.1;
-  margin: 20px 0;
+.hero-content {
+  position:relative;
+  z-index:2;
+  max-width:900px;
 }
 
-h1 span {
-  color: #b56aff;
+.eyebrow {
+  display:flex;
+  align-items:center;
+  gap:13px;
+  color:var(--red);
+  font-size:11px;
+  font-weight:800;
+  letter-spacing:5px;
+  animation:fadeUp .8s both;
 }
 
-.hero p {
-  color: #c8bed8;
-  font-size: 19px;
-  margin-bottom: 28px;
+.eyebrow::before {
+  content:"";
+  width:35px;
+  height:2px;
+  background:var(--red);
 }
 
-.button {
-  display: inline-block;
-  padding: 13px 25px;
-  background: #963fff;
-  color: white;
-  text-decoration: none;
-  border-radius: 30px;
-  font-weight: bold;
-  transition: 0.3s;
+.hero h1 {
+  font-family:'Barlow Condensed';
+  font-size:clamp(85px,14vw,175px);
+  font-weight:900;
+  line-height:.85;
+  letter-spacing:-4px;
+  margin:35px 0;
+  animation:fadeUp .9s .1s both;
 }
 
-.button:hover {
-  background: #b875ff;
-  transform: translateY(-3px);
+.hero h1 span {
+  display:block;
+  color:transparent;
+  -webkit-text-stroke:2px var(--red);
 }
 
-.cat-image {
-  width: 100%;
-  max-height: 440px;
-  object-fit: cover;
-  border-radius: 25px;
-  border: 2px solid #7736b5;
-  box-shadow: 0 0 45px #8e39d955;
+.hero-description {
+  max-width:520px;
+  font-size:15px;
+  line-height:2;
+  color:#a1a6aa;
+  animation:fadeUp 1s .2s both;
 }
+
+.hero-buttons {
+  display:flex;
+  gap:15px;
+  margin-top:35px;
+  flex-wrap:wrap;
+}
+
+.btn {
+  padding:15px 27px;
+  font-size:11px;
+  font-weight:900;
+  letter-spacing:2px;
+  text-transform:uppercase;
+  display:inline-block;
+  transition:.3s;
+}
+
+.btn-primary {
+  background:var(--red);
+  color:white;
+  clip-path:polygon(0 0,100% 0,100% 75%,90% 100%,0 100%);
+}
+
+.btn-primary:hover {
+  background:white;
+  color:black;
+  transform:translateY(-4px);
+}
+
+.btn-secondary {
+  border:1px solid #555b60;
+}
+
+.btn-secondary:hover {
+  border-color:var(--red);
+  color:var(--red);
+}
+
+.hero-bottom {
+  margin-top:75px;
+  display:flex;
+  gap:65px;
+}
+
+.hero-stat strong {
+  display:block;
+  font-family:'Barlow Condensed';
+  font-size:31px;
+}
+
+.hero-stat small {
+  color:var(--muted);
+  font-size:9px;
+  letter-spacing:2px;
+  text-transform:uppercase;
+}
+
+/* SECTIONS */
 
 section {
-  padding: 75px 7%;
-  scroll-margin-top: 75px;
+  padding:115px 9%;
+  position:relative;
+}
+
+.section-top {
+  margin-bottom:55px;
+}
+
+.section-number {
+  color:var(--red);
+  font-size:11px;
+  font-weight:800;
+  letter-spacing:4px;
 }
 
 .section-title {
-  font-size: 34px;
-  margin-bottom: 35px;
+  font-family:'Barlow Condensed';
+  font-size:clamp(48px,7vw,85px);
+  font-weight:900;
+  line-height:1;
+  margin-top:15px;
+  text-transform:uppercase;
 }
 
 .section-title span {
-  color: #bd7aff;
+  color:var(--red);
 }
 
-.cards {
-  display: grid;
-  grid-template-columns: repeat(
-    auto-fit,
-    minmax(230px, 1fr)
-  );
-  gap: 22px;
+.section-subtitle {
+  color:var(--muted);
+  font-size:13px;
+  margin-top:17px;
 }
 
-.card {
-  background: #151120;
-  border: 1px solid #38254f;
-  border-radius: 20px;
-  padding: 28px;
-  transition: 0.3s;
+/* ABOUT */
+
+.about-grid {
+  display:grid;
+  grid-template-columns:1.2fr .8fr;
+  gap:25px;
 }
 
-.card:hover {
-  transform: translateY(-6px);
-  border-color: #b56aff;
-  box-shadow: 0 10px 35px #963fff22;
+.about-main {
+  padding:45px;
+  background:var(--panel);
+  border:1px solid var(--line);
+  position:relative;
+  overflow:hidden;
+  transition:.4s;
 }
 
-.card h3 {
-  color: #bd7aff;
-  font-size: 22px;
-  margin-bottom: 13px;
+.about-main:hover {
+  border-color:var(--red);
 }
 
-.card p {
-  color: #c9bfd7;
+.about-main::after {
+  content:"F";
+  position:absolute;
+  right:15px;
+  bottom:-90px;
+  font-family:'Barlow Condensed';
+  font-size:280px;
+  font-weight:900;
+  color:rgba(255,255,255,.025);
 }
 
-.icon {
-  font-size: 35px;
-  margin-bottom: 12px;
+.about-main h3 {
+  font-family:'Barlow Condensed';
+  font-size:52px;
+  margin-bottom:20px;
 }
 
-.dota {
-  text-align: center;
-  background: linear-gradient(
-    120deg,
-    #160e21,
-    #301342
-  );
-  border-top: 1px solid #66358d;
-  border-bottom: 1px solid #66358d;
+.about-main h3 span {
+  color:var(--red);
 }
 
-.dota h2 {
-  font-size: 42px;
-  margin: 15px 0;
+.about-main p {
+  color:#a2a7aa;
+  font-size:14px;
+  max-width:520px;
+  line-height:2;
+  position:relative;
+  z-index:1;
 }
 
-.dota p {
-  max-width: 650px;
-  margin: auto;
-  color: #d2c5e2;
-  font-size: 18px;
+.about-side {
+  display:grid;
+  gap:15px;
 }
 
-.friend {
-  text-align: center;
+.info-box {
+  background:var(--panel);
+  border:1px solid var(--line);
+  padding:25px;
+  transition:.3s;
 }
 
-.friend .avatar {
-  font-size: 65px;
-  margin-bottom: 12px;
+.info-box:hover {
+  transform:translateX(7px);
+  border-color:var(--red);
 }
 
-.friend h3 {
-  font-size: 25px;
+.info-box small {
+  color:var(--muted);
+  font-size:10px;
+  letter-spacing:2px;
 }
+
+.info-box h3 {
+  font-family:'Barlow Condensed';
+  font-size:30px;
+  margin-top:5px;
+}
+
+/* GAMES */
+
+.games-section,
+.friends-section {
+  background:#0d1012;
+}
+
+.game-grid {
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:25px;
+}
+
+.game-card {
+  min-height:430px;
+  position:relative;
+  overflow:hidden;
+  display:flex;
+  flex-direction:column;
+  justify-content:flex-end;
+  padding:35px;
+  background:#181b1d;
+  border:1px solid var(--line);
+  isolation:isolate;
+  transition:.4s;
+}
+
+.game-card::before {
+  content:"";
+  position:absolute;
+  inset:0;
+  z-index:-2;
+  transition:.6s;
+}
+
+.deadlock::before {
+  background:
+    radial-gradient(circle at 75% 30%,rgba(255,53,40,.32),transparent 38%),
+    linear-gradient(145deg,#272321,#0c0d0e 75%);
+}
+
+.dota::before {
+  background:
+    radial-gradient(circle at 75% 30%,rgba(167,60,36,.3),transparent 38%),
+    linear-gradient(145deg,#29201e,#0b0c0d 75%);
+}
+
+.game-card::after {
+  content:"";
+  position:absolute;
+  inset:0;
+  z-index:-1;
+  background:linear-gradient(transparent 15%,rgba(0,0,0,.95));
+}
+
+.game-card:hover {
+  transform:translateY(-8px);
+  border-color:var(--red);
+}
+
+.game-card:hover::before {
+  transform:scale(1.12);
+}
+
+.game-tag {
+  color:var(--red);
+  font-size:10px;
+  font-weight:800;
+  letter-spacing:4px;
+}
+
+.game-card h3 {
+  font-family:'Barlow Condensed';
+  font-size:clamp(45px,6vw,75px);
+  line-height:1;
+  margin:15px 0;
+}
+
+.game-card p {
+  color:#b4b5b5;
+  max-width:400px;
+  font-size:13px;
+  line-height:1.9;
+}
+
+.game-index {
+  position:absolute;
+  top:25px;
+  right:30px;
+  font-family:'Barlow Condensed';
+  font-size:65px;
+  font-weight:900;
+  color:rgba(255,255,255,.13);
+}
+
+/* INTERESTS */
+
+.interest-grid {
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:18px;
+}
+
+.interest {
+  padding:30px;
+  background:var(--panel);
+  border:1px solid var(--line);
+  transition:.35s;
+}
+
+.interest:hover {
+  background:#191c1f;
+  border-color:var(--red);
+  transform:translateY(-8px);
+}
+
+.interest-icon {
+  font-size:32px;
+  margin-bottom:20px;
+}
+
+.interest h3 {
+  font-family:'Barlow Condensed';
+  font-size:29px;
+  margin-bottom:10px;
+}
+
+.interest p {
+  color:var(--muted);
+  font-size:12px;
+  line-height:1.9;
+}
+
+/* FRIENDS */
+
+.friends-grid {
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:25px;
+}
+
+.friend-card {
+  position:relative;
+  background:var(--panel);
+  border:1px solid var(--line);
+  padding:40px;
+  min-height:250px;
+  overflow:hidden;
+  transition:.4s;
+}
+
+.friend-card:hover {
+  border-color:var(--red);
+  transform:translateY(-7px);
+}
+
+.friend-card::after {
+  content:attr(data-letter);
+  position:absolute;
+  right:15px;
+  bottom:-85px;
+  font-family:'Barlow Condensed';
+  font-size:240px;
+  font-weight:900;
+  color:rgba(255,255,255,.035);
+}
+
+.friend-label {
+  color:var(--red);
+  font-size:10px;
+  letter-spacing:4px;
+  font-weight:800;
+}
+
+.friend-card h3 {
+  font-family:'Barlow Condensed';
+  font-size:60px;
+  margin:15px 0 5px;
+}
+
+.friend-card p {
+  font-size:12px;
+  color:var(--muted);
+}
+
+/* MOTTO */
 
 .motto {
-  text-align: center;
-  background: #171020;
-  border: 1px solid #683b91;
-  border-radius: 22px;
-  padding: 45px 20px;
+  text-align:center;
+  padding:100px 20px;
+  background:radial-gradient(ellipse at center,rgba(255,52,52,.13),transparent 65%);
+}
+
+.motto small {
+  color:var(--red);
+  font-weight:800;
+  letter-spacing:5px;
+}
+
+.motto h2 {
+  font-family:'Barlow Condensed';
+  font-size:clamp(50px,9vw,110px);
+  font-weight:900;
+  margin:25px 0;
+  line-height:1;
+}
+
+.motto h2 span {
+  color:var(--red);
 }
 
 .motto p {
-  font-size: clamp(20px, 4vw, 30px);
-  font-style: italic;
-  color: #c99aff;
+  color:#92989c;
+  font-size:13px;
+  letter-spacing:2px;
 }
+
+/* FOOTER */
 
 footer {
-  text-align: center;
-  padding: 35px 15px;
-  color: #91839f;
-  border-top: 1px solid #38254f;
+  padding:45px 9%;
+  border-top:1px solid var(--line);
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:20px;
 }
 
-@media(max-width: 750px) {
+.footer-logo {
+  font-family:'Barlow Condensed';
+  font-size:26px;
+  font-weight:900;
+}
+
+.footer-logo span {
+  color:var(--red);
+}
+
+footer p {
+  color:var(--muted);
+  font-size:10px;
+}
+
+/* ANIMATIONS */
+
+.reveal {
+  opacity:0;
+  transform:translateY(35px);
+  transition:opacity .8s ease,transform .8s ease;
+}
+
+.reveal.active {
+  opacity:1;
+  transform:translateY(0);
+}
+
+@keyframes fadeUp {
+  from {
+    opacity:0;
+    transform:translateY(30px);
+  }
+  to {
+    opacity:1;
+    transform:translateY(0);
+  }
+}
+
+::-webkit-scrollbar {
+  width:7px;
+}
+
+::-webkit-scrollbar-track {
+  background:#080a0c;
+}
+
+::-webkit-scrollbar-thumb {
+  background:#46494b;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background:var(--red);
+}
+
+/* MOBILE */
+
+@media(max-width:850px) {
   header {
-    flex-direction: column;
-    gap: 15px;
+    padding:0 5%;
   }
 
   nav {
-    gap: 14px;
-    flex-wrap: wrap;
-    justify-content: center;
+    gap:13px;
   }
 
   nav a {
-    font-size: 14px;
+    font-size:9px;
+    letter-spacing:.5px;
   }
 
-  .hero {
-    grid-template-columns: 1fr;
-    padding-top: 50px;
-  }
-
-  .cat-image {
-    max-height: 330px;
+  .header-status {
+    display:none;
   }
 
   section {
-    padding: 50px 6%;
+    padding:85px 6%;
+  }
+
+  .about-grid {
+    grid-template-columns:1fr;
+  }
+
+  .interest-grid {
+    grid-template-columns:1fr 1fr;
+  }
+}
+
+@media(max-width:600px) {
+  header {
+    height:auto;
+    min-height:75px;
+    flex-wrap:wrap;
+    padding:13px 5%;
+    gap:10px;
+  }
+
+  .logo {
+    font-size:22px;
+  }
+
+  nav {
+    width:100%;
+    justify-content:space-between;
+    padding-bottom:5px;
+  }
+
+  nav a {
+    font-size:9px;
+  }
+
+  .hero {
+    min-height:100svh;
+    padding:170px 6% 65px;
+  }
+
+  .hero h1 {
+    font-size:clamp(75px,17vw,110px);
+    letter-spacing:-2px;
+  }
+
+  .hero-bottom {
+    gap:30px;
+    margin-top:55px;
+  }
+
+  .hero-stat strong {
+    font-size:25px;
+  }
+
+  .game-grid,
+  .friends-grid {
+    grid-template-columns:1fr;
+  }
+
+  .game-card {
+    min-height:350px;
+  }
+
+  .interest-grid {
+    grid-template-columns:1fr;
+  }
+
+  .about-main {
+    padding:28px;
+  }
+
+  .about-main h3 {
+    font-size:40px;
+  }
+
+  .friend-card h3 {
+    font-size:48px;
+  }
+
+  footer {
+    flex-direction:column;
+    text-align:center;
+  }
+}
+
+@media(prefers-reduced-motion:reduce) {
+  *,*::before,*::after {
+    animation-duration:.01ms!important;
+    animation-iteration-count:1!important;
+    scroll-behavior:auto!important;
+    transition-duration:.01ms!important;
   }
 }
 </style>
@@ -264,203 +826,295 @@ footer {
 
 <body>
 
+<div class="loader" id="loader">
+  <div>
+    <div class="loader-logo">FREND</div>
+    <div class="loader-line"></div>
+  </div>
+</div>
+
 <header>
-  <div class="logo">✦ OREST STEBLYNA</div>
+  <a href="#home" class="logo">OREST<span>.</span></a>
 
   <nav>
     <a href="#home">Головна</a>
     <a href="#about">Про мене</a>
     <a href="#games">Ігри</a>
+    <a href="#interests">Інтереси</a>
     <a href="#friends">Друзі</a>
   </nav>
+
+  <div class="header-status">
+    <span class="status-dot"></span>
+    MY PERSONAL WEBSITE
+  </div>
 </header>
 
 <main>
 
 <section class="hero" id="home">
+  <div class="hero-content">
 
-  <div>
-    <div class="tag">WELCOME TO MY WORLD</div>
+    <div class="eyebrow">WELCOME TO MY WORLD</div>
 
     <h1>
-      Привіт, я <span>Орест!</span>
+      OREST
+      <span>STEBLYNA</span>
     </h1>
 
-    <p>
-      Я українець, геймер, меломан
-      і просто хороший чувак.
-      Ласкаво прошу на мій особистий сайт!
+    <p class="hero-description">
+      Не шукаю ідеальний світ — створюю власний.
+      Геймінг, друзі, технології та життя.
+      Це мій простір. Це моя історія.
     </p>
 
-    <a href="#about" class="button">
-      Дізнатися більше ↓
-    </a>
-  </div>
+    <div class="hero-buttons">
+      <a href="#about" class="btn btn-primary">EXPLORE MY WORLD ↗</a>
+      <a href="#games" class="btn btn-secondary">MY GAMES</a>
+    </div>
 
-  <div>
-    <img
-      class="cat-image"
-      src="cat-banner.png"
-      alt="Красивий котик на сайті Ореста"
-    >
-  </div>
+    <div class="hero-bottom">
+      <div class="hero-stat">
+        <strong>FREND</strong>
+        <small>My nickname</small>
+      </div>
+      <div class="hero-stat">
+        <strong>02</strong>
+        <small>Best friends</small>
+      </div>
+      <div class="hero-stat">
+        <strong>GG</strong>
+        <small>Gaming life</small>
+      </div>
+    </div>
 
+  </div>
 </section>
 
 <section id="about">
+  <div class="section-top reveal">
+    <div class="section-number">01 / ABOUT ME</div>
+    <h2 class="section-title">WHO IS <span>FREND?</span></h2>
+    <p class="section-subtitle">Трохи інформації про людину за ніком.</p>
+  </div>
 
-  <h2 class="section-title">
-    ✦ Про <span>мене</span>
-  </h2>
-
-  <div class="cards">
-
-    <div class="card">
-      <div class="icon">👋</div>
-      <h3>Хто я?</h3>
+  <div class="about-grid">
+    <div class="about-main reveal">
+      <h3>Привіт, я <span>Орест.</span></h3>
       <p>
         Мене звати Орест Стеблина.
-        Я українець, люблю спілкуватися,
-        знайомитися з цікавими людьми
-        та відкривати для себе нові речі.
+        Мій нікнейм — FREND.
+        Це мій особистий сайт, де зібрано
+        інформацію про мене, мої захоплення,
+        улюблені ігри та людей, з якими я проводжу час.
+        <br><br>
+        Я люблю відеоігри, особливо Deadlock і Dota 2.
+        Для мене важливі хороша компанія,
+        цікаві моменти, гумор та справжня дружба.
+        <br><br>
+        Welcome to my world.
       </p>
     </div>
 
-    <div class="card">
-      <div class="icon">😎</div>
-      <h3>Мій характер</h3>
-      <p>
-        Люблю гумор, приколи,
-        хорошу компанію та цікаві розмови.
-        Ціную справжню дружбу
-        і намагаюся насолоджуватися життям.
-      </p>
-    </div>
+    <div class="about-side">
+      <div class="info-box reveal">
+        <small>FULL NAME</small>
+        <h3>OREST STEBLYNA</h3>
+      </div>
 
-    <div class="card">
-      <div class="icon">🚀</div>
-      <h3>Мої цілі</h3>
-      <p>
-        Розвиватися, вчитися нового,
-        займатися творчістю,
-        реалізовувати свої ідеї
-        та створювати щось цікаве.
-      </p>
-    </div>
+      <div class="info-box reveal">
+        <small>GAMING NICKNAME</small>
+        <h3 style="color:var(--red)">FREND</h3>
+      </div>
 
+      <div class="info-box reveal">
+        <small>MAIN INTEREST</small>
+        <h3>GAMING / TECH</h3>
+      </div>
+    </div>
   </div>
-
 </section>
 
-<section class="dota" id="games">
-
-  <div class="tag">MY GAMING WORLD</div>
-
-  <h2>🎮 DOTA 2</h2>
-
-  <p>
-    Окрема частина мого життя — це відеоігри.
-    Особливо Dota 2!
-    Тут бувають перемоги, поразки,
-    епічні моменти та перевірка нервів.
-    Але головне — отримувати задоволення від гри!
-  </p>
-
-</section>
-
-<section>
-
-  <h2 class="section-title">
-    ✦ Мої <span>захоплення</span>
-  </h2>
-
-  <div class="cards">
-
-    <div class="card">
-      <div class="icon">🎵</div>
-      <h3>Музика</h3>
-      <p>
-        Люблю музику, різні жанри
-        та творчі експерименти.
-      </p>
-    </div>
-
-    <div class="card">
-      <div class="icon">💻</div>
-      <h3>Технології</h3>
-      <p>
-        Цікавлюся комп'ютерами,
-        програмами, інтернетом
-        та новими технологіями.
-      </p>
-    </div>
-
-    <div class="card">
-      <div class="icon">🐈</div>
-      <h3>Котики</h3>
-      <p>
-        Котики — це окремий вид мистецтва.
-        Інтернет без котиків був би
-        набагато сумнішим місцем.
-      </p>
-    </div>
-
-  </div>
-
-</section>
-
-<section id="friends">
-
-  <h2 class="section-title">
-    ✦ Мої <span>друзі</span>
-  </h2>
-
-  <div class="cards">
-
-    <div class="card friend">
-      <div class="avatar">🐱</div>
-      <h3>Путяш</h3>
-      <p>Легенда моєї компанії.</p>
-    </div>
-
-    <div class="card friend">
-      <div class="avatar">🐈‍⬛</div>
-      <h3>Чорний</h3>
-      <p>Ще один легендарний персонаж.</p>
-    </div>
-
-  </div>
-
-</section>
-
-<section>
-
-  <div class="motto">
-
-    <div class="tag">MY LIFE MOTTO</div>
-
-    <h2 class="section-title">
-      Мій девіз
-    </h2>
-
-    <p>
-      «Грати. Розвиватися. Бути щасливим.»
+<section class="games-section" id="games">
+  <div class="section-top reveal">
+    <div class="section-number">02 / GAMING</div>
+    <h2 class="section-title">MY <span>GAMES.</span></h2>
+    <p class="section-subtitle">
+      Дві гри, які займають особливе місце в моєму геймерському світі.
     </p>
-
-    <div style="font-size:45px; margin-top:20px">
-      🐱 ✨ 💜
-    </div>
-
   </div>
 
+  <div class="game-grid">
+    <article class="game-card deadlock reveal">
+      <div class="game-index">01</div>
+      <div class="game-tag">VALVE / MULTIPLAYER</div>
+      <h3>DEADLOCK</h3>
+      <p>
+        Атмосферний світ, незвичайні герої,
+        командні битви та динамічний геймплей.
+        Deadlock — одна з моїх улюблених ігор.
+      </p>
+    </article>
+
+    <article class="game-card dota reveal">
+      <div class="game-index">02</div>
+      <div class="game-tag">VALVE / MOBA</div>
+      <h3>DOTA 2</h3>
+      <p>
+        Стратегія, командна гра, тактика
+        та незабутні матчі.
+        Dota 2 — гра, де кожна партія
+        може стати справжньою історією.
+      </p>
+    </article>
+  </div>
+</section>
+
+<section id="interests">
+  <div class="section-top reveal">
+    <div class="section-number">03 / LIFESTYLE</div>
+    <h2 class="section-title">MY <span>INTERESTS.</span></h2>
+    <p class="section-subtitle">Те, що робить моє життя цікавішим.</p>
+  </div>
+
+  <div class="interest-grid">
+    <div class="interest reveal">
+      <div class="interest-icon">🎮</div>
+      <h3>VIDEO GAMES</h3>
+      <p>Deadlock, Dota 2 та інші ігри. Люблю хороші матчі й командну атмосферу.</p>
+    </div>
+
+    <div class="interest reveal">
+      <div class="interest-icon">💻</div>
+      <h3>TECHNOLOGY</h3>
+      <p>Комп'ютери, сайти, програмування та все цікаве зі світу технологій.</p>
+    </div>
+
+    <div class="interest reveal">
+      <div class="interest-icon">🌃</div>
+      <h3>NEW YORK VIBE</h3>
+      <p>Нічне місто, неонові вогні, архітектура та особлива атмосфера.</p>
+    </div>
+
+    <div class="interest reveal">
+      <div class="interest-icon">🎵</div>
+      <h3>MUSIC</h3>
+      <p>Музика, настрій та треки, які створюють атмосферу.</p>
+    </div>
+
+    <div class="interest reveal">
+      <div class="interest-icon">🤝</div>
+      <h3>FRIENDSHIP</h3>
+      <p>Друзі, спілкування, жарти та незабутні моменти разом.</p>
+    </div>
+
+    <div class="interest reveal">
+      <div class="interest-icon">🚀</div>
+      <h3>CREATIVITY</h3>
+      <p>Нові ідеї, власні проєкти та бажання створювати щось круте.</p>
+    </div>
+  </div>
+</section>
+
+<section class="friends-section" id="friends">
+  <div class="section-top reveal">
+    <div class="section-number">04 / MY PEOPLE</div>
+    <h2 class="section-title">REAL <span>FRIENDS.</span></h2>
+    <p class="section-subtitle">
+      Моя компанія. Люди, яких не можна не згадати.
+    </p>
+  </div>
+
+  <div class="friends-grid">
+    <div class="friend-card reveal" data-letter="P">
+      <div class="friend-label">MY FRIEND / 001</div>
+      <h3>ПУТЯШ</h3>
+      <p>Один із моїх двох друзів. Частина нашої компанії та спільних моментів.</p>
+    </div>
+
+    <div class="friend-card reveal" data-letter="C">
+      <div class="friend-label">MY FRIEND / 002</div>
+      <h3>ЧОРНИЙ</h3>
+      <p>Ще один із моїх друзів. Без нього наша компанія була б не та.</p>
+    </div>
+  </div>
+</section>
+
+<section class="motto reveal">
+  <small>THIS IS MY WORLD</small>
+  <h2>
+    STAY REAL.<br>
+    STAY <span>FREND.</span>
+  </h2>
+  <p>OREST STEBLYNA — PERSONAL WEBSITE</p>
 </section>
 
 </main>
 
 <footer>
-  <p>© 2026 Orest Steblyna</p>
-  <p>Зроблено з любов'ю до життя та котиків 💜</p>
+  <div class="footer-logo">OREST<span>.</span></div>
+  <p>© 2026 OREST STEBLYNA. ALL RIGHTS RESERVED.</p>
+  <p>MADE WITH PASSION.</p>
 </footer>
+
+<script>
+
+// PRELOADER
+
+window.addEventListener("load", () => {
+  setTimeout(() => {
+    document.getElementById("loader").classList.add("hidden");
+  }, 700);
+});
+
+// SCROLL ANIMATIONS
+
+const observer = new IntersectionObserver(entries => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add("active");
+      observer.unobserve(entry.target);
+    }
+  });
+}, {
+  threshold:0.12
+});
+
+document.querySelectorAll(".reveal").forEach(element => {
+  observer.observe(element);
+});
+
+// CARD ANIMATIONS
+
+document.querySelectorAll(
+  ".interest, .friend-card, .info-box, .game-card"
+).forEach((element,index) => {
+  element.style.transitionDelay = (index % 3) * 100 + "ms";
+});
+
+// ACTIVE NAVIGATION
+
+const sections = document.querySelectorAll("main section[id]");
+const navLinks = document.querySelectorAll("nav a");
+
+const navObserver = new IntersectionObserver(entries => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      navLinks.forEach(link => {
+        link.classList.toggle(
+          "active",
+          link.getAttribute("href") === "#" + entry.target.id
+        );
+      });
+    }
+  });
+}, {
+  rootMargin:"-35% 0px -55% 0px"
+});
+
+sections.forEach(section => navObserver.observe(section));
+
+</script>
 
 </body>
 </html>
