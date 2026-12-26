@@ -1,3 +1,293 @@
-# Orest Steblyna
-<h1>Привіт, це мій сайт!</h1>  
-Привіт. Давай сайт.
+
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Orest Steblyna | Official Website</title>
+<meta name="description" content="Особистий сайт Ореста Стеблини. Ігри, музика, друзі та трохи котиків.">
+
+<style>
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  background: #090812;
+  color: #f5f0ff;
+  font-family: Arial, sans-serif;
+  line-height: 1.6;
+}
+
+header {
+  padding: 22px 8%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid #302044;
+  background: #100d19;
+}
+
+.logo {
+  font-size: 22px;
+  font-weight: bold;
+  color: #bb79ff;
+}
+
+nav a {
+  color: #ddd1ee;
+  text-decoration: none;
+  margin-left: 22px;
+}
+
+nav a:hover { color: #bd7aff; }
+
+.hero {
+  min-height: 480px;
+  padding: 90px 8%;
+  display: flex;
+  align-items: center;
+  background:
+    linear-gradient(90deg, #090812 35%, #090812aa),
+    url('cat-banner.png') center/cover;
+}
+
+.hero-content { max-width: 650px; }
+
+.tag {
+  color: #bd7aff;
+  letter-spacing: 3px;
+  font-size: 13px;
+}
+
+h1 {
+  font-size: clamp(42px, 8vw, 76px);
+  line-height: 1.1;
+  margin: 15px 0;
+}
+
+h1 span { color: #b36aff; }
+
+.hero p {
+  font-size: 20px;
+  color: #c9bed8;
+  margin-bottom: 25px;
+}
+
+.button {
+  display: inline-block;
+  background: #963dff;
+  color: white;
+  padding: 13px 25px;
+  border-radius: 30px;
+  text-decoration: none;
+  font-weight: bold;
+  transition: .2s;
+}
+
+.button:hover {
+  background: #b36aff;
+  transform: translateY(-3px);
+}
+
+section {
+  padding: 65px 8%;
+  scroll-margin-top: 25px;
+}
+
+.section-title {
+  font-size: 32px;
+  margin-bottom: 30px;
+}
+
+.section-title span { color: #b36aff; }
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  gap: 20px;
+}
+
+.card {
+  background: #151120;
+  border: 1px solid #38254f;
+  padding: 28px;
+  border-radius: 18px;
+  transition: .2s;
+}
+
+.card:hover {
+  transform: translateY(-5px);
+  border-color: #ad66ff;
+}
+
+.card h3 {
+  color: #bd83ff;
+  font-size: 22px;
+  margin-bottom: 12px;
+}
+
+.card p { color: #c8bdd8; }
+
+.friend {
+  text-align: center;
+  font-size: 20px;
+}
+
+.friend .avatar {
+  font-size: 55px;
+  margin-bottom: 10px;
+}
+
+.dota {
+  background: linear-gradient(120deg, #1d1028, #30134b);
+  text-align: center;
+  border-top: 1px solid #49256d;
+  border-bottom: 1px solid #49256d;
+}
+
+.dota h2 {
+  font-size: 35px;
+  margin-bottom: 12px;
+}
+
+footer {
+  text-align: center;
+  padding: 35px;
+  color: #9585a8;
+  border-top: 1px solid #302044;
+}
+
+@media(max-width:600px) {
+  header {
+    flex-direction: column;
+    gap: 15px;
+  }
+
+  nav a {
+    margin: 0 7px;
+    font-size: 13px;
+  }
+
+  .hero {
+    min-height: 400px;
+    padding: 60px 7%;
+  }
+
+  section { padding: 45px 7%; }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="logo">✦ OREST STEBLYNA</div>
+  <nav>
+    <a href="#home">Головна</a>
+    <a href="#about">Про мене</a>
+    <a href="#games">Ігри</a>
+    <a href="#friends">Друзі</a>
+  </nav>
+</header>
+
+<main>
+
+<section class="hero" id="home">
+  <div class="hero-content">
+    <div class="tag">WELCOME TO MY WORLD</div>
+    <h1>Привіт, я <span>Орест!</span></h1>
+    <p>
+      Ласкаво прошу на мій особистий сайт.
+      Тут трохи про мене, мої захоплення,
+      друзів та життя.
+    </p>
+    <a href="#about" class="button">Дізнатися більше ↓</a>
+  </div>
+</section>
+
+<section id="about">
+  <h2 class="section-title">✦ Про <span>мене</span></h2>
+  <div class="cards">
+    <div class="card">
+      <h3>Хто я?</h3>
+      <p>
+        Мене звати Орест Стеблина.
+        Я українець, люблю спілкуватися,
+        відкривати нове та розвиватися.
+        Вважаю себе хорошим чуваком
+        і просто кайфую від життя.
+      </p>
+    </div>
+
+    <div class="card">
+      <h3>Мій характер</h3>
+      <p>
+        Люблю гумор, цікаві розмови,
+        технології та людей,
+        з якими можна бути собою.
+      </p>
+    </div>
+
+    <div class="card">
+      <h3>Мої інтереси</h3>
+      <p>
+        Музика, комп'ютери, відеоігри,
+        творчість та різні цікаві проєкти.
+        Нудьгувати точно не доводиться.
+      </p>
+    </div>
+  </div>
+</section>
+
+<section class="dota" id="games">
+  <div class="tag">MY FAVORITE GAME</div>
+  <h2>🎮 DOTA 2</h2>
+  <p>
+    Так, я граю в Dota 2.
+    Іноді це гра, іноді перевірка нервової системи.
+    Але ми продовжуємо!
+  </p>
+</section>
+
+<section id="friends">
+  <h2 class="section-title">✦ Мої <span>люди</span></h2>
+  <div class="cards">
+    <div class="card friend">
+      <div class="avatar">🐱</div>
+      <h3>Путяш</h3>
+      <p>Мій хороший друг.</p>
+    </div>
+
+    <div class="card friend">
+      <div class="avatar">🐈‍⬛</div>
+      <h3>Чорний</h3>
+      <p>Ще один легендарний персонаж.</p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="card" style="text-align:center">
+    <h2 class="section-title">Мій <span>девіз</span></h2>
+    <p style="font-size:23px">
+      «Грати. Розвиватися. Бути щасливим.»
+    </p>
+    <p style="margin-top:15px">І не забувати про котиків 🐈</p>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  © 2026 Orest Steblyna · Made with ❤️
+  <br>
+  Просто мій маленький куточок інтернету.
+</footer>
+
+</body>
+</html>
